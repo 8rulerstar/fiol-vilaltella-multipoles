@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,graphicx,xcolor,hyperref}
+\geometry{a4paper,top=25mm,bottom=25mm,left=28mm,right=28mm,headheight=15pt,headsep=11pt}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{accent}{HTML}{00675E}
+\definecolor{secondary}{HTML}{455E70}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdfauthor={8rulerstar},
+  pdftitle={Minimum boundary states of Tait-colourable cubic multipoles},
+  pdfsubject={A proof of the minimum-state conjecture of Fiol and Vilaltella}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{gap}{Lemma}
+\newtheorem*{prescription}{Corollary}
+\newcommand{\col}[1]{\{1,2,3\}^{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\heading}[2]{\par\addvspace{12pt}\pdfbookmark[1]{#1. #2}{sec#1}\noindent
+  {\large\bfseries\color{ink}\textcolor{accent}{#1}\quad #2}\par\nobreak\smallskip}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\sffamily\color{secondary}8rulerstar\hfil Minimum boundary states of cubic multipoles}%
+ \def\@oddfoot{\small\sffamily\color{secondary}Preprint\quad 18 December 2026\hfil\thepage}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\textbf{GRAPH THEORY}\hfill
+  Unreviewed preprint \enspace / \enspace 18 December 2026}\par
+\vspace{4pt}
+{\color{accent}\hrule height 0.95pt}
+\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Minimum boundary states of\\[3pt]
+Tait-colourable cubic multipoles\par}
+\vspace{6pt}
+\noindent{\large 8rulerstar}\par
+\vspace{9pt}
+
+\noindent\textbf{Abstract.}
+We prove the conjecture of Fiol and Vilaltella that a cubic multipole with
+the fewest possible vertices attains the minimum number of boundary states
+among Tait-colourable multipoles with the same number of terminals.
+The main step assigns each open two-colour path to its earlier terminal
+in an arbitrary order. This forces enough branching in the tree of
+extendible boundary words to give the sharp bound.
+We also classify the sets of words attaining the minimum, including the
+extra possibility at four terminals.
+
+\heading{1}{The problem and the two minima}
+A cubic $m$-pole is a finite graph fragment with $m$ numbered terminals.
+One can regard each terminal as an extra vertex of degree one. Every
+other vertex is internal and has degree three. An edge between terminals
+is a \emph{free edge}. We allow disconnected fragments. A Tait colouring
+assigns colours from $\{1,2,3\}$ to edges so that all three occur at
+every internal vertex. We assume that a colouring exists.
+
+Write $W=W(M)\subseteq\col{m}$ for the words read at the terminals of
+$M$ over all Tait colourings. Each word counts once, regardless of how
+many extensions it has. A \emph{state} is an orbit under a single global
+permutation of the colours. The terminal labels stay fixed. Thus
+$1122$ and $3311$ represent the same state, whereas $1212$ represents
+a different one. Put
+\[
+ N=|W|,\qquad s(M)=|W/S_3|,\qquad
+ \mu(m)=\min_M s(M).
+\]
+Fiol and Vilaltella \cite[Theorem 4.2]{FV} computed the state count
+$\rho(m)$ for multipoles of minimum order, where order counts internal
+vertices. They conjectured on p.~10 that $\mu(m)=\rho(m)$.
+Their Propositions 4.1 and 6.5 settle $m=4,5,6$ and the case of forests,
+respectively.
+
+\begin{theorem}\label{min}
+Let $L(2r)=3^r$ and $L(2r+1)=2\cdot 3^r$ for $r\ge0$.
+Every Tait-colourable cubic $m$-pole with $m\ge2$ has $N\ge L(m)$.
+The sharp state counts are
+\[
+ \mu(2r)=\frac{3^{r-1}+1}{2},\qquad
+ \mu(2r+1)=3^{r-1}\qquad(r\ge1).
+\]
+\end{theorem}
+
+\noindent\textbf{Extremal examples.}
+For $m=2r$, take $r$ free edges. There are $3^r$ words. The three
+constant words form one orbit. Every other word uses at least two
+colours, so only the identity fixes it and its orbit has size six.
+For $m=2r+1$, take a vertex with three terminal edges and $r-1$ free
+edges. All $6\cdot3^{r-1}$ words lie in orbits of size six.
+These examples attain both stated bounds. We call their word sets
+the \emph{standard sets}, allowing a fixed relabelling of the terminals.
+
+For instance, at seven terminals there are at least $54$ words and
+nine states. At eight terminals there are at least $81$ words and
+fourteen states. Theorem~\ref{rigid} will show why fourteen states
+in the latter case force exactly $81$ words, even though fourteen
+orbits of size six would hold $84$.
+
+\newpage
+\heading{2}{Counting two-colour paths by their first terminals}
+Fix any order $\pi$ of the terminals and read the words of $W$ in
+this order, merging identical prefixes into a tree. At step $i$ along a
+word $w$, let $d_i$ be the number of possible next colours among words
+that agree with $w$ at the first $i-1$ terminals.
+Thus $d_i\in\{1,2,3\}$. We claim that for every $w$ and every $\pi$,
+\begin{equation}\label{branch}
+  \sum_{i=1}^m(d_i-1)\ \ge\ m.
+\end{equation}
+
+Choose one colouring realising $w$. For colours $a,b$, the edges of
+these colours give degree two at every internal vertex. Their components
+meeting the boundary are paths, each joining two distinct terminals.
+A free edge of colour $a$ or $b$ is one such path. If $n_a$ counts the
+terminals of colour $a$, the three pairs give a total of
+\[
+ \frac{n_1+n_2}{2}+\frac{n_2+n_3}{2}+\frac{n_3+n_1}{2}=m
+\]
+paths, counted with their colour pairs. Assign each path to its earlier
+terminal. Swapping the two colours along it preserves the earlier
+prefix and changes the colour at that terminal. Two paths assigned
+to the same terminal use different colour pairs, so they give different
+alternatives. The number assigned at step $i$ is therefore at most
+$d_i-1$. Summing proves \eqref{branch}. Each swap starts from the
+chosen colouring, so paths belonging to different pairs may overlap.
+
+\begin{center}
+\includegraphics[width=.88\linewidth]{paths.pdf}\par
+\begin{minipage}{.94\linewidth}\small
+\textbf{Figure 1.} The word $12322$ on a three-terminal vertex and a
+free edge. Each arc joins the ends of a path and carries its colour pair.
+Reading left to right assigns five paths and gives $3\cdot2\cdot1\cdot3\cdot1=18$
+as the product of the numbers of choices.
+\end{minipage}
+\end{center}
+
+\noindent If $b$ steps have two choices and $c$ have three, then
+\begin{equation}\label{prod}
+  \prod_i d_i=2^b3^c
+  =L(b+2c)(4/3)^{\lfloor b/2\rfloor}\ge L(m).
+\end{equation}
+Indeed $b+2c\ge m$ and $L$ is strictly increasing. This elementary
+product minimisation is also a special case of \cite[Lemma 2.1(b)]{BCPS}.
+At each node choose a child uniformly. Since the leaves are exactly $W$,
+\begin{equation}\label{mass}
+ 1=\sum_{w\in W}p_\pi(w),\qquad
+ p_\pi(w)=\biggl(\prod_i d_i\biggr)^{-1}\le 1/L(m).
+\end{equation}
+Hence $N\ge L(m)$. Each state contains at most six words, so
+$s(M)\ge\lceil L(m)/6\rceil$. For even $m=2r$, the integer $3^{r-1}$
+is odd. Taking ceilings and using the examples on page~1 proves
+Theorem~\ref{min}.\hfill$\square$
+
+\newpage
+\heading{3}{Prescribed colours and equality in the word bound}
+\begin{prescription}
+Suppose colours prescribed at $t$ distinct terminals extend to a Tait
+colouring. At least $L(\max\{0,m-2t\})$ words realise the prescription.
+\end{prescription}
+\begin{proof}
+Place the prescribed terminals first and use the subtree below the given
+prefix. In a colouring for any leaf, each prescribed terminal meets
+two of the counted paths. At least $m-2t$ paths avoid all prescribed
+terminals. Their swaps remain in the subtree. Apply the argument
+of \eqref{branch}--\eqref{mass} to the remaining steps.
+\end{proof}
+
+\begin{theorem}\label{rigid}
+For $m\ge2$, equality $N=L(m)$ holds exactly for the standard word sets.
+The same classification holds for $s(M)=\mu(m)$, with one extra type at
+$m=4$, realised by two adjacent internal vertices with two terminals each.
+The classification concerns word sets up to terminal relabelling.
+\end{theorem}
+
+\lead{Equality for words.}
+Suppose $N=L(m)$. For every order, equality in \eqref{mass} forces
+$p_\pi(w)=1/L(m)$ for each leaf. Equation~\eqref{prod} now forces
+$b+2c=m$ and $b\le1$. In particular, $b=0$ for even $m$ and $b=1$ for
+odd $m$. At every step the number of assigned paths equals $d_i-1$,
+since the upper bounds on these numbers sum to exactly $m$.
+
+Fix one colouring. Make a loopless multigraph $H$ on the terminals
+by putting an edge between the ends of each counted path. Every terminal
+has degree two, one for each colour pair involving its colour. Thus $H$
+is a union of cycles, with two parallel edges allowed as a cycle of length
+two. List the cycles consecutively, following each in cyclic order.
+Within a cycle of length $\ell$, the first vertex has two edges to later
+vertices and the last has none. Exactly $\ell-2$ vertices have one such
+edge. These are precisely the steps with $d_i=2$.
+
+Consequently $H$ consists of double edges when $m$ is even. For odd
+$m$ it has one triangle and otherwise double edges. Call two terminals a
+\emph{forced pair} if they have the same colour in every word of $W$.
+The ends of a double edge have the same colour in the chosen colouring,
+since they belong to the same two colour pairs. Put these ends first and
+second in a new order. No path is assigned to the second end, so $d_2=1$.
+Thus fixing the first colour forces the second to agree. Colour symmetry
+gives this conclusion for all three first colours, proving that the pair
+is forced throughout $W$. The change of order here keeps both the
+word and its chosen colouring fixed. It is valid because equality in
+\eqref{mass} holds separately in every order.
+
+For every word, each $n_a+n_b$ is even by the path count. Hence the
+three $n_a$ have the parity of $m$. In the odd case, after removing
+the forced pairs, the remaining three terminals must use all three colours.
+These constraints allow precisely $L(m)$ words. Since $W$ has this size,
+it is the entire standard set. The converse follows from the examples.
+
+\lead{Why state equality requires another step.}
+For odd $m$, $6\mu(m)=L(m)$ already forces word equality.
+For $m=2r$, a constant word gives an orbit of size three and all other
+orbits have size six. Thus $s(M)=\mu(m)$ permits $N=3^r$ or
+$N=3^r+3$. We next rule out the latter for $r\ge3$. The two cases
+require different arguments. A forced pair gives a divisibility
+condition. When no pair is forced, averaging over orders yields a
+strictly stronger lower bound.
+
+\newpage
+\heading{4}{The gap for even boundaries}
+\begin{gap}
+If $m=2r\ge4$ and there is no forced pair, then
+\begin{equation}\label{gap}
+  N\ \ge\ 3^r\,\frac{3(m-1)}{3(m-1)-2}.
+\end{equation}
+\end{gap}
+\begin{proof}
+If two terminals always differ, put them first. Colour symmetry gives
+$d_2=2$ at every leaf. If $b=1$, then $c\ge r$ and the product in
+\eqref{prod} is at least $2\cdot3^r$. If $b\ge2$, it is at least
+$4\cdot3^{r-1}$. Thus \eqref{mass} gives $N\ge4\cdot3^{r-1}$,
+which implies \eqref{gap} for $m\ge4$.
+
+Otherwise each pair can be equal in one word and different in another.
+By colour symmetry $d_1=d_2=3$ for every order and leaf. Fix a word
+$w$ and one colouring giving it \emph{before} choosing a uniformly random
+order $\pi$. Let $j\in\{0,1,2\}$ be the number of edges in its multigraph
+$H$ joining the first two terminals. At step two we assign $2-j$ paths
+while $d_2-1=2$. This slack improves \eqref{branch} to
+$\sum_i(d_i-1)\ge m+j$. Consequently
+\[
+ p_\pi(w)\le L(m+j)^{-1}\le 3^{-r}(1-j/3).
+\]
+Indeed the three factors relative to $3^{-r}$ are $1,1/2,1/3$ for the
+first bound. Since $H$ has $m$ edges counted with multiplicity,
+$\E_\pi j=m/\binom{m}{2}=2/(m-1)$. Averaging \eqref{mass} gives
+\[
+ 1=\sum_{w\in W}\E_\pi p_\pi(w)
+   \le N\,3^{-r}\left(1-\frac{2}{3(m-1)}\right),
+\]
+as required.
+\end{proof}
+
+\lead{Completion of Theorem~\ref{rigid}.}
+Assume $s(M)=\mu(2r)$ and $r\ge3$.
+If a pair is forced, each two-colour path meeting one end must join
+it to the other end, since a swap would otherwise separate their colours.
+Thus the common colour can take all three values while the remaining
+word is fixed. The nonempty remaining words come in triples under a
+cyclic permutation of the colours. Hence $9\mid N$, excluding $3^r+3$.
+If no pair is forced, \eqref{gap} gives $N-3^r\ge2\cdot3^r/(6r-5)>3$.
+The last fraction exceeds three at $r=3$ and increases thereafter.
+
+For $m=2$ parity forces the two colours to agree. For $m=4$ the only
+admissible states are the constant state and the three partitions into
+two pairs of equal colours. A minimum set of two states containing the
+constant one is standard. Any other two are equivalent under relabelling
+to the states $1212$ and $1221$. The two-vertex example realises exactly
+these, with terminals $1,2$ at one vertex and $3,4$ at the other.
+\hfill$\square$
+
+\small
+\lead{Verification and disclosure.}
+This preprint has not been peer reviewed. OpenAI Codex assisted with
+the proofs, exposition and checks. The accompanying Lean file verifies
+the tree bound from path counts and the state bound from the orbit
+inequality. The graph argument and equality analysis are given here.
+
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}
+\bibitem{FV}
+M.~A. Fiol and J. Vilaltella.
+\href{https://doi.org/10.37236/3629}{Some results on the structure of multipoles in the study of snarks}.
+\emph{Electron. J. Combin.} \textbf{22}(1) (2015), P1.45. \href{https://arxiv.org/abs/1308.0480}{arXiv:1308.0480}.
+\bibitem{BCPS}
+A. Bishnoi, P.~L. Clark, A. Potukuchi and J.~R. Schmitt.
+\href{https://arxiv.org/abs/1508.06020}{On zeros of a polynomial in a finite grid}.
+\href{https://arxiv.org/abs/1508.06020}{arXiv:1508.06020}, Lemma 2.1(b).
+\end{thebibliography}
+\end{document}

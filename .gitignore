@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+.env*
+*.pem
+*.key
