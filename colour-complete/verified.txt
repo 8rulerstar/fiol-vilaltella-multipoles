@@ -1,0 +1,16 @@
+21-vertex control passed all 91 states by both methods.
+k=4 cores=2
+n=11 tried=0 complete=0 checks_through_first_failure=0 direct_samples=0
+First failed state (#1..91) and successes: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=6 cores=6
+n=13 tried=2230 complete=0 checks_through_first_failure=4241 direct_samples=6
+First failed state (#1..91) and successes: 1101 629 265 135 76 2 21 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=8 cores=20
+n=15 tried=130455 complete=0 checks_through_first_failure=260862 direct_samples=20
+First failed state (#1..91) and successes: 69892 27767 14075 9771 4368 2468 1153 519 209 115 25 20 13 5 1 2 12 3 0 1 0 0 0 0 0 0 0 0 0 0 28 4 0 0 0 0 2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=10 cores=91
+n=17 tried=3714906 complete=0 checks_through_first_failure=8036755 direct_samples=91
+First failed state (#1..91) and successes: 2062710 640169 355697 295676 139354 103199 42715 30575 15664 12184 4265 1990 1854 674 517 373 885 514 112 221 174 227 21 137 38 7 25 8 4 4 3503 400 349 75 58 76 180 121 22 35 20 44 0 0 0 0 0 0 0 0 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+k=12 cores=509
+n=19 tried=83016362 complete=0 checks_through_first_failure=201274619 direct_samples=1527
+First failed state (#1..91) and successes: 45322630 13169869 7456812 6827187 3263665 2650071 1160020 1014371 583331 511346 242309 96811 102402 46352 42295 24815 41612 35998 13763 17840 14031 15597 3092 9379 3728 2686 2062 1340 1212 852 205768 37221 34246 11159 8061 6285 9264 9948 3083 3319 1672 2760 173 480 342 191 32 20 0 8 4550 42 45 14 2 0 61 0 0 0 0 0 0 0 0 0 0 0 0 0 138 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

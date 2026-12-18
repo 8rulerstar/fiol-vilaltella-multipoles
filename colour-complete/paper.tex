@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=27mm,right=27mm,headheight=16pt,headsep=12pt]{geometry}
+\usepackage{amsmath,color,hyperref}
+\renewcommand{\sfdefault}{lmr}
+
+\definecolor{ink}{rgb}{0.082,0.176,0.263}
+\definecolor{teal}{rgb}{0.000,0.412,0.373}
+\definecolor{muted}{rgb}{0.322,0.420,0.486}
+\definecolor{join}{rgb}{0.694,0.310,0.137}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Minimum order of colour-complete cubic multipoles},
+  pdfsubject={Sharp orders for five, six and seven terminals and general linear bounds}}
+\makeatletter
+\def\ps@draft{\let\@mkboth\@gobbletwo
+ \def\@oddhead{\sffamily\small\color{muted}Colour-complete cubic multipoles\hfil Research draft\enspace\textbar\enspace 18 December 2026}
+ \def\@oddfoot{\sffamily\small\color{muted}Graph theory\hfil\thepage}
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\par\addvspace{8pt}\pdfbookmark[1]{#1. #2}{sec#1}%
+{\Large\sffamily\bfseries\color{ink}\textcolor{teal}{#1}\enspace #2}\par\nobreak}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\captionline}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\barline}{\par\noindent{\color{teal}\rule{\linewidth}{0.95pt}}\par}
+\newcommand{\caphead}[1]{\sffamily\bfseries\color{teal}#1}
+\newcommand{\tri}{\{1,2,3\}}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\bfseries GRAPH THEORY\hfill
+\mdseries Research draft\enspace\textbar\enspace 18 December 2026}
+\barline
+\vspace{6pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Minimum order of colour-complete\\cubic multipoles\par}
+\vspace{5pt}
+
+\lead{Abstract.} A cubic multipole is colour-complete if every assignment to its
+terminals satisfying the parity condition extends to a proper three-edge-colouring.
+We determine the minimum numbers of internal vertices for five, six and seven
+terminals by exhaustive search. They are $11$, $18$ and $21$, respectively.
+For arbitrary boundary size, we obtain lower bounds by following forced colours
+along paths. A ten-vertex construction adds two terminals at a time, giving an
+upper bound of slope five.
+
+\sect{1}{The problem and the results}
+A cubic $m$-pole is a finite multigraph fragment with $m$ labelled terminals.
+A terminal can be viewed as an additional vertex of degree one. All internal
+vertices have degree three. The \emph{order} counts internal vertices only.
+We allow disconnected fragments and edges between terminals. In a Tait colouring,
+the three edge ends at every internal vertex have distinct colours in $\tri$.
+
+Identify the colours with the nonzero elements of $K=(\mathbf Z/2\mathbf Z)^2$.
+The sum of the incident colours at each internal vertex is zero.
+Each internal edge contributes twice and cancels in the sum over vertices, so the terminal colours
+also sum to zero. Equivalently, the multiplicity of each colour has the parity
+of $m$. Call such a boundary word \emph{admissible}. A multipole is
+\emph{colour-complete} if it admits every admissible word.
+Write $n(m)$ for its least possible order.
+
+\lead{Theorem 1.} \emph{The minimum orders satisfy}
+\[
+\begin{aligned}
+2m+1 &\le n(m) \le 5m-14 &&(m\ge5\text{ odd}),\\
+2m   &\le n(m) \le 5m-12 &&(m\ge6\text{ even}).
+\end{aligned}
+\]
+\emph{The first three orders in this range are}
+\[
+\boxed{\quad n(5)=11,\qquad n(6)=18,\qquad n(7)=21.\quad}
+\]
+
+Fiol and Vilaltella \hyperlink{cite.FV}{[1, Theorem 3.3 and Fig.~3]} give the lower bound
+$m+2$ and the upper bounds $10m-37$ for odd $m$ and $10m-40$ for even $m$.
+Their examples for five and six terminals have orders $13$ and $20$.
+
+The lower bound for $m\ge6$ follows from the marked graph in Sections~2 and~3.
+Sections~4 and~5 give explicit constructions. The lower bounds for the three exact
+values, including the case $m=5$ of the general inequality, use the finite
+computations in Sections~6 to~8.
+
+\newpage
+\sect{2}{Marked edges and a lower bound}
+Fix a minimum colour-complete $m$-pole, $m\ge5$. We may prescribe any
+$m-2$ terminal colours. Two nonzero vectors of $K$ can have any
+desired sum, so the last two colours can always restore parity.
+
+\lead{Reduction to a cubic core.}
+An edge joining terminals forces their colours to agree, and two terminals at
+one vertex force them to differ. Both contradict the prescription property.
+There are thus $m$ distinct internal vertices incident with terminals. Call them
+\emph{marked}. The multipole is connected. A component without terminals
+could be deleted, and if there were two or more components with terminals,
+the smallest boundary would have at most $m-2$ terminals. Prescribing a
+nonzero sum on it would contradict parity in that component.
+
+Three distinct marked vertices cannot occur consecutively on a path. Terminal
+colours $a,b,a$ with $a\ne b$ force both path edges at the middle vertex to
+have the third colour. Delete the terminals and suppress the resulting
+degree-two vertices, recording their numbers as marks on the resulting edges.
+This gives a connected cubic multigraph on $k=n(m)-m$ vertices, with
+$0$, $1$ or $2$ marks per edge. Indeed, an entire cycle of marked vertices
+would contradict the preceding path obstruction.
+
+A loop with no marks prevents a Tait colouring. For a loop with two marks,
+equal terminal colours force equal colours at the two ends of the loop.
+A loop with one mark expands to two parallel edges. The external edge
+and the terminal must agree, and either order of the other two colours
+fills the parallel edges. Replacing this part by a terminal preserves the
+boundary words and reduces the order. Hence the core is loopless.
+
+\lead{Propagation.}
+Let $F$ retain all core vertices and just the edges with marks. Its maximum
+degree is two. At a vertex incident with three such edges, prescribing one
+common colour at the three nearest marks would leave only two incident
+colours available. We call edges with one or two marks \emph{single} or
+\emph{double}, respectively. Two parallel edges can form a cycle in $F$.
+
+On a double edge, different terminal colours $a,b$ force the two outer
+segments to have colours $b,a$ in that order. Now suppose a colour $x$
+enters a core vertex and the next edge is single with terminal colour
+$y\ne x$. Its near segment must avoid both $x$ and $y$, so its far
+segment has colour $x$. We use these two observations to bound the
+number of marks on each component of $F$.
+
+\lead{Two double edges.}
+Take two double edges in one component, with only single edges between
+them. Prescribe $x$ at the two outer marks of this interval and $y\ne x$
+at all other marks in it. The colour $x$ is forced inward from both ends.
+Propagation gives two equal colours at a vertex, even if the double edges meet.
+
+For even $m$, fill the remaining terminals with $y$. For odd $m$ with a
+terminal outside the interval, use $x$ once outside, fill the rest with $y$,
+and change one inner mark of a double edge to the third colour. The
+multiplicities are $3,m-4,1$, and the forced inward colours are unchanged.
+Thus the only possible exception has odd $m$ and all $m$ marks in this
+interval, which has $m-2$ edges and at least $m-2$ vertices.
+
+\newpage
+\sect{3}{Counting vertices}
+\lead{A cycle with one double edge.}
+Give all marks on this cycle colour $a$. Both ends of the double edge have
+the same colour $x\ne a$. Propagation around the remaining single edges
+forces a clash. For even $m$ set every remaining terminal to $a$.
+For odd $m$ the prescription extends whenever two or more terminals remain.
+The only possible exception is an odd $m$ with at least $m-1$ marks on
+the cycle, which then has at least $m-2$ vertices.
+
+\lead{Counting marks.}
+Outside the two exceptions, each path has at most one double edge and
+each cycle has none. Every component has at most as many marks as vertices,
+giving $k\ge m$. Either exception gives $k\ge m-2$ for odd $m$.
+Since $3k$ is even, we have $k\ge m-1$ for odd $m$.
+
+\lead{Excluding $k=m-1$ for odd $m\ge7$.}
+In the first exception the interval cannot close into a cycle. Its two double
+edges would then meet, so four prescriptions could force a clash there.
+It is therefore a spanning path with a double edge at each end. In the
+second exception a single mark outside the cycle would require two more
+vertices, giving $k\ge m$. Thus the cycle is spanning and carries all marks.
+
+In both cases some vertex $A$ meets a single and a double edge. Let its
+unmarked edge be $AB$. If $B$ meets a double edge, force distinct colours
+$b,c$ at the double incidences at $A,B$, respectively. This works also for
+opposite ends of one double edge. Set the single mark at $A$ to $c$.
+Its near segment must avoid $b,c$, forcing colour $c$ on $AB$, a clash at
+$B$. Otherwise $B$ meets two single edges. Force colour $b$ at the double
+incidence at $A$ and assign $b$ to both single marks at $B$. This forces
+$b$ on $AB$, a clash at $A$. Each argument prescribes at most five terminals.
+Consequently $k\ge m+1$, as required.
+
+\sect{4}{Adding two terminals}
+Consider a $10$-cycle numbered $0$ through $9$ in order. Add chords
+$06,38$ and attach a terminal at each vertex of degree two. The following
+property suffices for the construction.
+
+\lead{Lemma 2.} \emph{Every assignment at $2,5,7,9$ extends when the terminals at
+$1,4$ are free.} Table~1 on the next page gives a certificate.
+
+Join terminals $1,4$ to any two terminals of a complete $m$-pole. For an
+admissible word on the resulting $m+2$ terminals, extend the four new colours
+using the lemma. The sum of the two joining colours equals that of the four
+new colours. Thus the old multipole receives an admissible word, which it
+realises. This proves
+\[
+n(m+2)\le n(m)+10.
+\]
+One vertex with three terminals is complete. For four terminals use the
+eight-vertex example in Table~2. Iterating from these orders gives
+$1+10(m-3)/2$ for odd $m$ and $8+10(m-4)/2$ for even $m$.
+
+\newpage
+\sect{5}{Certificates for the constructions}
+Read each rim from edge $01$ in increasing cyclic order, ending with $90$
+or $70$. In the tables the colours are digits. Each row can be checked by
+reading the three incident colours at every vertex. Renaming colours by
+order of first occurrence gives the listed representatives.
+
+\begin{minipage}[c]{.40\linewidth}
+\centering
+\setlength{\unitlength}{1.02pt}
+\begin{picture}(150,142)
+\linethickness{1.1pt}%
+{\color{ink}\qbezier(75,123)(89,118.5)(103,114)}%
+{\color{ink}\qbezier(103,114)(112,102)(121,90)}%
+{\color{ink}\qbezier(121,90)(121,75)(121,60)}%
+{\color{ink}\qbezier(121,60)(112,48)(103,36)}%
+{\color{ink}\qbezier(103,36)(89,31.5)(75,27)}%
+{\color{ink}\qbezier(75,27)(61,31.5)(47,36)}%
+{\color{ink}\qbezier(47,36)(38,48)(29,60)}%
+{\color{ink}\qbezier(29,60)(29,75)(29,90)}%
+{\color{ink}\qbezier(29,90)(38,102)(47,114)}%
+{\color{ink}\qbezier(47,114)(61,118.5)(75,123)}%
+{\color{muted}\qbezier(75,123)(61,79.5)(47,36)}%
+{\color{muted}\qbezier(121,60)(75,75)(29,90)}%
+{\color{join}\qbezier(103,114)(108,121)(113,128)}%
+\put(113,128){\color{join}\makebox(0,0){$\bullet$}}%
+{\color{teal}\qbezier(121,90)(129.5,92.5)(138,95)}%
+\put(138,95){\color{teal}\makebox(0,0){$\bullet$}}%
+{\color{join}\qbezier(103,36)(108,29)(113,22)}%
+\put(113,22){\color{join}\makebox(0,0){$\bullet$}}%
+{\color{teal}\qbezier(75,27)(75,18.5)(75,10)}%
+\put(75,10){\color{teal}\makebox(0,0){$\bullet$}}%
+{\color{teal}\qbezier(29,60)(20.5,57.5)(12,55)}%
+\put(12,55){\color{teal}\makebox(0,0){$\bullet$}}%
+{\color{teal}\qbezier(47,114)(42,121)(37,128)}%
+\put(37,128){\color{teal}\makebox(0,0){$\bullet$}}%
+\put(75,123){\makebox(0,0){$\bullet$}}\put(75,131){\makebox(0,0){\sffamily\small 0}}%
+\put(103,114){\makebox(0,0){$\bullet$}}\put(113,116){\makebox(0,0){\sffamily\small 1}}%
+\put(121,90){\makebox(0,0){$\bullet$}}\put(130,85){\makebox(0,0){\sffamily\small 2}}%
+\put(121,60){\makebox(0,0){$\bullet$}}\put(128,58){\makebox(0,0){\sffamily\small 3}}%
+\put(103,36){\makebox(0,0){$\bullet$}}\put(101,26){\makebox(0,0){\sffamily\small 4}}%
+\put(75,27){\makebox(0,0){$\bullet$}}\put(68,19){\makebox(0,0){\sffamily\small 5}}%
+\put(47,36){\makebox(0,0){$\bullet$}}\put(43,30){\makebox(0,0){\sffamily\small 6}}%
+\put(29,60){\makebox(0,0){$\bullet$}}\put(20,65){\makebox(0,0){\sffamily\small 7}}%
+\put(29,90){\makebox(0,0){$\bullet$}}\put(22,92){\makebox(0,0){\sffamily\small 8}}%
+\put(47,114){\makebox(0,0){$\bullet$}}\put(49,124){\makebox(0,0){\sffamily\small 9}}%
+\end{picture}
+\par\smallskip
+\raggedright\small
+{\sf\bfseries Figure 1.} The ten-vertex extension. The four
+\textcolor{teal}{\bfseries teal} terminals are prescribed. The two
+\textcolor{join}{\bfseries orange} terminals join the old multipole.
+The chords cross without meeting.
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}cccc@{}}
+\hline
+\caphead{Input}&\caphead{Rim}&\caphead{Chords}&\caphead{Join}\\
+$2,5,7,9$ & $01,\ldots,90$ & $06,38$ & $1,4$\\ \hline
+\tt 1111 &\tt 3232323232 &\tt 11 &\tt 11\\
+\tt 1112 &\tt 2321323213 &\tt 13 &\tt 12\\
+\tt 1121 &\tt 3231323132 &\tt 12 &\tt 12\\
+\tt 1122 &\tt 1231231313 &\tt 22 &\tt 33\\
+\tt 1123 &\tt 1231321312 &\tt 32 &\tt 32\\
+\tt 1211 &\tt 2323132323 &\tt 11 &\tt 12\\
+\tt 1212 &\tt 3232313231 &\tt 21 &\tt 11\\
+\tt 1213 &\tt 1231312312 &\tt 32 &\tt 32\\
+\tt 1221 &\tt 1232131323 &\tt 21 &\tt 33\\
+\tt 1222 &\tt 3231313131 &\tt 22 &\tt 12\\
+\tt 1223 &\tt 3232131321 &\tt 21 &\tt 13\\
+\tt 1231 &\tt 1231312132 &\tt 32 &\tt 32\\
+\tt 1232 &\tt 3232131231 &\tt 21 &\tt 13\\
+\tt 1233 &\tt 2321312121 &\tt 33 &\tt 12\\ \hline
+\end{tabular}
+\captionline{\textbf{Table 1.} All $3+13\cdot6=81$ inputs.}
+\end{minipage}
+
+\medskip
+\begin{minipage}[c]{.45\linewidth}
+\centering\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}ccc@{}}
+\hline
+\caphead{Input}&\caphead{Rim}&\caphead{Chords}\\
+$1,3,6,7$ & $01,\ldots,70$ & $04,25$\\ \hline
+\tt 1111 &\tt 23232323 &\tt 11\\
+\tt 1122 &\tt 23232313 &\tt 11\\
+\tt 1212 &\tt 32131231 &\tt 23\\
+\tt 1221 &\tt 32132132 &\tt 13\\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\small\color{muted}\textbf{Table 2.} A complete four-terminal example.
+Use an $8$-cycle with chords $04,25$ and terminals at $1,3,6,7$.
+The four representatives cover the $3+3\cdot6=21$ admissible words.
+\end{minipage}
+
+\sect{6}{Generation of candidates}
+A \emph{state} is an orbit of boundary words under a global colour
+permutation. Terminal positions are fixed. Testing one representative per
+state suffices. Direct enumeration of the words with zero sum gives $10$,
+$31$ and $91$ states for $m=5,6,7$, agreeing with \hyperlink{cite.FV}{[1, Proposition 3.1]}.
+
+\lead{Coverage.}
+Only the elementary core reduction from Section~2 is needed. At most two
+marked edges meet at a vertex, so their number is at most $k$. This gives
+$2k\ge m$. Hence the first even $k$ to check is four for all three values
+of $m$. Generate connected loopless cubic multigraphs by labelling vertices
+as they are discovered in breadth-first order. When completing row $i$ of
+the adjacency list, earlier rows are fixed. Each remaining neighbour is
+either an already discovered vertex of index greater than $i$ or the next
+unused index. Try all nondecreasing such lists, allowing repeats, subject
+to degree three. Every graph has a labelling of this form.
+
+\newpage
+\sect{7}{Testing the boundary states}
+To remove isomorphic cores we minimise the concatenated, sorted adjacency
+rows over roots and orders of discovery of new neighbours. Equal codes
+give an explicit isomorphism. For each representative, assign $0,1,2$
+marks to its edges in all ways summing to $m$ and respecting the degree
+bound in $F$. For $m\ge6$, exclude two incident double edges. Four
+prescriptions can force equal colours at their common endpoint. A single
+and a double may meet. Markings are counted before quotienting by core
+automorphisms. Any ordering of the resulting terminals suffices because
+completeness is invariant under reordering.
+
+\lead{Vertex permutations for five and six terminals.}
+Assign the colours in all orders to the three incidences of every core
+vertex, fixing the first vertex by colour symmetry. For endpoint colours
+$x,y$, an unmarked edge requires $x=y$. A single edge requires $x\ne y$
+and gives terminal colour $x+y$. A double edge gives $(y,x)$ when $x\ne y$.
+For $x=y$ it gives $(a,a)$ for either $a\ne x$. These local rules exhaust
+the possibilities and assemble independently, giving the set of states.
+
+\lead{A spanning tree test for seven terminals.}
+Fix a boundary word. Along a core edge, crossing a mark adds its prescribed
+colour to the current segment colour. Pick a spanning tree and orient every
+edge arbitrarily. Choose the initial colour on every edge outside the tree.
+There are $3^{k/2+1}$ assignments, since the core has $3k/2$ edges.
+
+Working from the leaves towards the root, the zero-sum rule at each
+vertex determines the remaining tree incidence. Across a marked edge
+the same rule determines its other end. The root equation follows from
+the zero sum of the boundary word. A solution is a Tait colouring exactly
+when all segments are nonzero, since three nonzero vectors in
+$K$ sum to zero exactly when distinct.
+
+For each segment the computed colour is a sum $L+T$, with $L$ depending
+only on the free choices and $T$ a sum of terminal colours. The coefficient
+of each free choice is the same along a whole core edge. The implementation
+precomputes, for each edge and each possible $T$, a bit set of assignments
+with $L\ne T$. The intersection over all segments must contain a free assignment.
+Write $B_e(t)$ for the precomputed set on edge $e$ and let $T_s$ be the prescribed sum on segment $s$. The test for a boundary word $w$ is
+\[
+ w\text{ extends}\quad\Longleftrightarrow\quad
+ \bigcap_{e}\ \bigcap_{s\text{ on }e} B_e(T_s)\ne\emptyset.
+\]
+At order $19$ the core has $12$ vertices, with $7$ edges outside the tree.
+This means $3^7=2\,187$ choices, stored in $35$ machine words of $64$
+bits. We omit the initial segment of each edge outside the tree because
+its colour was chosen nonzero. The remaining $11+7$ conditions account
+for all tree edges and all marks. Except for the checks below, we stop
+testing a marking at the first failed state.
+
+\lead{Independent checks of the colouring test.}
+For each seven-terminal core we also check marking numbers $1,65\,538,\ldots$
+in steps of $65\,537$ whenever present. We expand the paths explicitly and
+backtrack over permutations at the original vertices. This agrees with
+the tree test on all $91$ states of each of $1\,644$ sampled markings and on
+a complete $21$-vertex example. Separately, \texttt{audit\_cores.py} grows
+cores from a triple edge by three expansion rules and matches all $628$
+classes to the C++ generator by explicit isomorphisms. The script contains
+the reduction proof for its rules.
+
+\newpage
+\sect{8}{Results and reproducibility}
+Table~3 covers every order permitted by the elementary reduction and
+strictly below our three constructions. The graph count is the number of
+unmarked cores. A marking in the next column is one retained assignment
+of subdivision counts. The largest seven-terminal search tests
+$83\,016\,362$ such assignments on $509$ cores.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+\caphead{$m$}&\caphead{Order}&\caphead{$k$}&\caphead{Cores}&\caphead{Markings}&\caphead{Complete}\\ \hline
+5&9&4&2&128&0\\ \hline
+6&10&4&2&18&0\\
+6&12&6&6&3\,510&0\\
+6&14&8&20&96\,618&0\\
+6&16&10&91&1\,886\,984&0\\ \hline
+7&11&4&2&0&0\\
+7&13&6&6&2\,230&0\\
+7&15&8&20&130\,455&0\\
+7&17&10&91&3\,714\,906&0\\
+7&19&12&509&83\,016\,362&0\\ \hline
+\end{tabular}
+\end{center}
+\captionline{\textbf{Table 3.} No surviving marking realises every admissible
+state. At order $11$ for seven terminals all markings fail the local restrictions.}
+
+The vertex-permutation method also confirmed the seven-terminal rows through order $15$.
+For six terminals the largest number of states found at order $16$ among
+the tested markings was $30$, one short of the required $31$.
+Together with the explicit constructions this proves Theorem~1. \hfill\rule{5pt}{5pt}
+
+\lead{Reproduction.}
+From the directory containing the accompanying files, run the following with
+Python~3.9 or later, Node.js and a C++17 compiler such as Clang or GCC.
+No external libraries are needed.
+{\small
+\begin{verbatim}
+python3 multipoles.py --table
+node small_cases.js
+c++ -O3 -std=c++17 -pthread seven.cpp -o seven
+./seven 3
+\end{verbatim}
+}
+The Python check verifies all $60$, $183$ and $546$ admissible labelled
+words on the respective constructions. Compare the Node.js and C++ outputs
+with \texttt{small.log} and \texttt{verified.txt}. The argument $3$ selects
+three worker threads. The last $92$ counts for each core order classify
+markings by their first failed state or by success.
+
+\lead{Disclosure.} OpenAI Codex assisted with the arguments, programs and
+exposition. This draft has not been peer reviewed.
+
+\par\medskip
+{\small\color{ink}\textbf{Reference}\par
+\hypertarget{cite.FV}{}[1]\enspace M.~A. Fiol and J.~Vilaltella.
+\href{https://doi.org/10.37236/3629}{Some results on the structure of multipoles
+in the study of snarks}. \emph{Electronic Journal of Combinatorics}
+\textbf{22} (2015), no.~1, P1.45.
+\par}
+\end{document}

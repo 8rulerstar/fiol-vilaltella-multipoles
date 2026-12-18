@@ -1,0 +1,7 @@
+k  expansions  distinct  solver  matched
+ 4           6         2       2        2
+ 6          45         6       6        6
+ 8         282        20      20       20
+10        1614        91      91       91
+12       11160       509     509      509
+All core classes agree by explicit isomorphism.

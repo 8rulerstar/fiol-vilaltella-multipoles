@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7개 단자 · 21개 정점의 색칠 증명서</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#102e40;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+main{margin:25px auto 44px;width:min(1020px,95%)}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #c3d5d8;padding-bottom:12px}
+strong{color:#006c63}small{font-weight:650;letter-spacing:1px}h1{margin:25px 0 4px;font-size:clamp(23px,4vw,34px);letter-spacing:-.04em}
+p{margin:5px 0 16px}section{background:white;border:1px solid #cfddde;border-radius:14px;overflow:hidden;margin:20px 0}
+nav,.tools{padding:14px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{border-bottom:1px solid #e0eaeb;justify-content:space-between}.tools{border-top:1px solid #e0eaeb;justify-content:space-between}
+button,select{font:inherit;border:1px solid #bdd1d5;border-radius:7px;background:white;color:#122d40;padding:6px 13px;cursor:pointer}
+button:hover{background:#edf6f6}button:focus-visible,select:focus-visible{outline:3px solid #678}
+svg{display:block;width:100%;max-height:445px}text{font-family:ui-monospace,monospace;text-anchor:middle;dominant-baseline:central}
+#ports{display:flex;gap:5px;flex-wrap:wrap}#ports button{font-size:15px;font-weight:bold;color:white;padding:7px 10px}
+#result{font-variant-numeric:tabular-nums}#info{font-size:15px;color:#40606c}details{background:white;border:1px solid #cfddde;padding:12px 18px;border-radius:12px}
+summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}#word{font:600 18px ui-monospace,monospace;letter-spacing:.09em}
+@media(max-width:620px){nav,.tools{padding:12px}#ports button{font-size:13px;padding:6px}body{font-size:14px}}
+</style>
+<main>
+<header><small>GRAPH THEORY &nbsp; / &nbsp; 7-POLE</small><strong id="result" role="status">검산 중</strong></header>
+<h1>단자 7개의 색을 바꿔 보세요</h1>
+<p>세 색이 각각 홀수 번 나오면 이 그래프의 모든 정점에 세 색이 하나씩 닿도록 칠할 수 있습니다.</p>
+<section>
+<nav>
+<label>상태 <select id="states" aria-label="91개 상태 중 하나 선택"></select></label>
+<span id="word"></span>
+<div><button id="prev">이전</button> <button id="next">다음</button></div>
+</nav>
+<svg viewBox="0 0 960 446" id="drawing" role="img" aria-label="7개 단자와 21개 정점의 색칠"></svg>
+<div class="tools"><div id="ports" aria-label="단자별 색 바꾸기"></div><button id="repair">마지막 두 색 맞추기</button></div>
+</section>
+<p id="info" aria-live="polite"></p>
+<p>아래쪽 단자 버튼을 누르면 1, 2, 3 순으로 색이 바뀝니다. 검은 번호는 내부 정점이고 T1부터 T7까지는 단자입니다. 선이 교차하는 곳에는 정점이 없습니다.</p>
+<details><summary>현재 색칠의 변 목록과 검산 방법</summary>
+<p>맨 처음에 홀짝 조건을 만족하는 경계색을 모두 열거하고, 각 경우에 저장한 내부 변 28개의 색을 대입합니다. 21개 정점 각각에서 색 번호를 정렬한 결과가 123인지 검사합니다. 색 이름을 일괄 변경한 경우를 하나로 묶으면 91개 상태입니다. 이 그림은 정점 21개로 충분하다는 사실을 확인합니다. 더 작은 예를 배제하는 증명은 논문과 탐색 코드에 있습니다.</p>
+<pre id="list"></pre></details>
+</main>
+<script>
+"use strict";
+const E=@@EDGES@@, H=@@HOSTS@@, cert=@@WORDS@@;
+const by=id=>document.getElementById(id), palette=['#d6e1e3','#006b62','#b54410','#4649ab'];
+function norm(w){let a=[...new Set(w)];return [...w].map(x=>1+a.indexOf(x)).join('')}
+function counts(w){return [1,2,3].map(c=>[...w].filter(x=>+x===c).length)}
+function check(){
+ let total=0;
+ for(let i=0;i<2187;i++){
+   let w=[...i.toString(3).padStart(7,'0')].map(x=>1+(+x)).join('');
+   if(!counts(w).every(n=>n%2===1))continue;
+   const t=cert[w],v=Array.from({length:21},()=>[]);
+   if(!t||t.length!==28)throw Error(w);
+   E.forEach(([x,y],j)=>{v[x].push(t[j]);v[y].push(t[j])});
+   H.forEach((x,j)=>v[x].push(w[j]));
+   if(v.some(a=>a.sort().join('')!=='123'))throw Error(w);
+   total++;
+ }
+ if(total!==546||Object.keys(cert).length!==total)throw Error('count');
+ by('result').textContent='546 / 546개 경계 색칠 검산 통과';
+}
+const words=Object.keys(cert).sort().filter(w=>w===norm(w));
+if(words.length!==91)throw Error('states');
+const states=by('states');
+states.innerHTML=words.map((w,i)=>'<option value="'+i+'">'+(i+1)+' / 91　'+w+'</option>').join('')+'<option disabled value="-1">홀짝 불일치</option>';
+let w=words[0];
+const P=[[105,223]],Q=[];
+for(let j=0;j<20;j++){
+ const t=(j<10?270-(j%10)*36:90+(j%10)*36)*Math.PI/180;
+ P.push([(j<10?328:713)+128*Math.cos(t),223+128*Math.sin(t)]);
+}
+for(let h of H){
+ if(h===0){Q.push([36,223]);continue}
+ if(h===3){Q.push([160,224]);continue}
+ if(h===13){Q.push([519,237]);continue}
+ let [x,y]=P[h],cx=h<11?328:713;
+ Q.push([cx+(x-cx)*1.51,223+(y-223)*1.51]);
+}
+function line(a,b,c){
+ const coords=' x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"';
+ return '<line'+coords+' stroke="white" stroke-width="10"/><line'+coords+' stroke="'+palette[c]+'" stroke-width="5"/>';
+}
+function point([x,y],label,c){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+(c?21:14)+'" fill="'+(c?palette[c]:'white')+'" stroke="'+(c?'white':'#173747')+'" stroke-width="2"/><text x="'+x+'" y="'+y+'" fill="'+(c?'white':'#173747')+'" font-size="15" font-weight="bold">'+label+'</text>';
+}
+function draw(){
+ const t=cert[w],f=counts(w);
+ states.value=String(words.indexOf(norm(w)));
+ by('word').textContent=w;
+ by('drawing').innerHTML=E.map(([u,v],j)=>line(P[u],P[v],t?+t[j]:0)).join('')+
+ H.map((h,j)=>line(P[h],Q[j],+w[j])).join('')+
+ P.map((p,i)=>point(p,i,0)).join('')+Q.map((p,i)=>point(p,'T'+(i+1),+w[i])).join('');
+ by('info').textContent='색 1, 2, 3의 횟수는 각각 '+f.join('회, ')+'회입니다. '+(t?'정점 21개에서 세 색이 한 번씩 만납니다.':'짝수인 색이 있어 내부까지 칠할 수 없습니다. 마지막 두 색을 맞추면 앞의 다섯 색을 유지할 수 있습니다.');
+ by('list').textContent=t?E.map(([u,v],j)=>u+'–'+v+' ('+t[j]+')').join('   ')+'\n'+H.map((h,j)=>'T'+(j+1)+'–'+h+' ('+w[j]+')').join('   '):'홀짝 조건을 먼저 맞춰 주세요.';
+ by('repair').disabled=!!t;
+ for(let i=0;i<7;i++){
+  let b=by('t'+i);b.textContent='T'+(i+1)+' · '+w[i];b.style.background=palette[w[i]];
+ }
+}
+for(let i=0;i<7;i++){
+ const b=document.createElement('button');b.id='t'+i;
+ b.onclick=()=>{w=w.slice(0,i)+(1+(+w[i])%3)+w.slice(i+1);draw()};by('ports').appendChild(b);
+}
+by('repair').onclick=()=>{w=Object.keys(cert).find(x=>x.slice(0,5)===w.slice(0,5));draw()};
+states.onchange=()=>{w=words[+states.value];draw()};
+function move(d){let i=+states.value;w=words[i<0?0:(i+91+d)%91];draw()}
+by('prev').onclick=()=>move(-1);by('next').onclick=()=>move(1);
+check();draw();
+</script>
+</html>

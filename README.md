@@ -4,6 +4,8 @@
 
 [Read the four-page paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean proof of the counting step](lean/Boundary.lean) · [Finite checks](verify.py)
 
+**Companion paper.** [Minimum order of colour-complete cubic multipoles](colour-complete/) studies the fewest internal vertices needed to realise every admissible boundary colouring. It includes the [paper](colour-complete/paper.pdf), constructions and reproducible searches for five, six and seven terminals.
+
 How few boundary colourings can a cubic graph fragment admit if it admits at least one?
 Fiol and Vilaltella computed the state count for fragments with the fewest internal vertices and conjectured that it is minimal among all Tait-colourable fragments with the same number of terminals.
 The conjecture appears [immediately after Theorem 4.2 on page 10](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v22i1p45/pdf#page=10) of their [2015 paper](https://doi.org/10.37236/3629).
