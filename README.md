@@ -4,6 +4,8 @@
 
 [Read the four-page paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean proof of the counting step](lean/Boundary.lean) · [Finite checks](verify.py)
 
+**Extension to arbitrary degree.** [Minimum boundary states of regular graph fragments](all-q/) gives the two parity-dependent minima for every $q \ge 3$ and classifies equality. [Eight-page preprint](all-q/paper.pdf) · [Checks of the numerical inequalities](all-q/Short.lean)
+
 **Companion paper.** [Minimum order of colour-complete cubic multipoles](colour-complete/) studies the fewest internal vertices needed to realise every admissible boundary colouring. It includes the [paper](colour-complete/paper.pdf), constructions and reproducible searches for five, six and seven terminals.
 
 How few boundary colourings can a cubic graph fragment admit if it admits at least one?

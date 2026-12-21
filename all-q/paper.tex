@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{sea}{HTML}{006856}
+\definecolor{ink}{HTML}{173545}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={Minimum boundary states of regular graph fragments},pdfauthor={8rulerstar}}
+\newcommand{\hd}[2]{\par\pdfbookmark[1]{#1. #2}{sec#1}\noindent{\large\bfseries\color{ink}\textcolor{sea}{#1}\quad #2}\par\medskip}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sg}[2]{\left\{\begin{smallmatrix}#1\\#2\end{smallmatrix}\right\}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{sea}8rulerstar\hfill\color{ink}Minimum boundary states of regular graph fragments}
+\def\@oddfoot{\small\sffamily\color{ink}Unreviewed preprint\quad / \quad 21 December 2026\hfill\thepage}
+\let\@evenfoot\@oddfoot\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{note}\raggedbottom
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.2em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{sea}GRAPH THEORY\hfill Unreviewed preprint\quad / \quad 21 December 2026}\par
+\vspace{5pt}\hrule height 1pt\vspace{15pt}
+\noindent{\LARGE\bfseries\color{ink}Minimum boundary states of regular graph fragments}\par
+\medskip\noindent{\large 8rulerstar}\par\bigskip
+\noindent\textbf{Abstract.}
+We determine the minimum number of extendible boundary colourings, up to
+permuting the colours, for fragments of degree $q\ge3$. When the number of
+internal vertices is even, the answer is a restricted Bell number. When it
+is odd, the answer is a power of $q$. We classify the extremal boundary
+sets. The main step tracks words using the fewest colours across several
+terms of Burnside's formula, using a random order of the terminals and
+Finner's inequality.
+
+\bigskip
+\hd{1}{The two minima}
+A fragment is a finite multigraph with $m\ge2$ numbered terminals of degree
+one and $v$ internal vertices of degree $q$. We allow disconnected components
+and free edges joining two terminals. Assume a proper edge colouring with
+colours $[q]=\{1,\ldots,q\}$ exists. Let $W$ be the set of terminal words over all such colourings. Each word counts once regardless of its
+number of extensions. A state is an orbit under global colour permutations.
+Terminal positions stay fixed. Write $N=|W|$ and $s=|W/S_q|$.
+
+\lead{Theorem.} For each feasible parity of $v$, the minima over all such
+fragments with $m$ terminals are as follows. The number $v$ may vary within
+its parity class.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lllll}\hline
+$v$ & Terminals & $\min N$ & $\min s$ & Standard example\\\hline
+Even & $m=2r$ & $q^r$ & $B_q(r)$ & $r$ free edges\\
+Odd & $m=q+2t$ & $q!\,q^t$ & $q^t$ & A $q$-star and $t$ free edges\\\hline
+\end{tabular}
+\end{center}
+Here $r\ge1$, $t\ge0$ and $B_q(r)=\sum_{j=1}^{\min(q,r)}\Sg rj$ counts
+partitions of $r$ objects into at most $q$ nonempty blocks.
+Up to a fixed relabelling of terminals, equality for either minimum forces
+the standard word set, with one extra type for $s$ when $v$ is even and
+$m=4$. It consists of the orbits of $1212$ and $1221$.
+
+Indeed, grouping the free edges by colour gives the partitions in the first
+row. In the second row the star uses every colour, so every orbit has size
+$q!$. If both rows apply, take the smaller entry in the desired column.
+For $q=4$ the state minima at $m=6$ are $5$ and $4$, while at $m=8$ they
+are $15$ and $16$. Thus the example with the fewest internal vertices
+need not minimise $s$. For $q=3$ the theorem gives the conjecture following
+Theorem 4.2 of Fiol and Vilaltella \cite{FV}, treated separately in \cite{cubic}.
+
+\lead{Example.} With four colours and eight terminals, the four free edges
+give $1+7+6+1=15$ states, grouped by the number of colours used.
+The alternative with a star and two free edges gives $4^2=16$ states.
+The colours on the star distinguish all four colours, so the choices on
+the two free edges remain distinguishable after taking orbits.
+
+\newpage
+\hd{2}{Switches and a strict bound for words}
+For each colour $c$, the number of edges of that colour is $(v+n_c)/2$,
+where $n_c$ counts its terminals. Thus $n_c\equiv v\bmod 2$.
+In a colouring extending $w\in W$, any two colours induce paths and cycles
+on the vertices incident with those colours. The paths pair the relevant
+terminals, including the ends of free edges. We may swap those colours on
+any subset of these paths.
+
+The proof uses only nonemptiness, global colour symmetry, the specified
+parity and the following switch property. For each word and each pair of
+colours, the positions carrying either colour admit a perfect matching
+such that applying the colour transposition at both ends of any subcollection
+of pairs keeps the word in $W$. Both ends may have the same colour.
+Matchings for different colour pairs need not be compatible.
+
+\lead{Prefixes.} Fix a word and one such matching for each colour pair.
+Their union $H_w$ is a loopless $(q-1)$-regular multigraph on the terminals.
+Read the positions in order $\pi$. At position $x$ let $d_x$ count possible
+colours after the preceding prefix of $w$. Assign each edge to its earlier
+end and let $a_x$ count edges assigned to $x$. Switching one such edge
+preserves the prefix and gives a new choice. Edges assigned to the same
+position give distinct alternatives. Consequently
+\[
+ d_x\ge1+a_x,\qquad \sum_x a_x=m(q-1)/2,\qquad
+ p_\pi(w)=\prod_x d_x^{-1},\qquad\sum_{w\in W}p_\pi(w)=1.
+\]
+The last identity follows by choosing uniformly among children at each
+node of the prefix tree. For $1\le d_x\le q$, if $\sum(d_x-1)\ge u(q-1)+j$
+with integers $u\ge0$ and $0\le j\le q-1$, then $\prod d_x\ge q^u(1+j)$.
+Reduce the sum to the threshold, then transfer units from the smaller
+to the larger of two interior entries until at most one interior entry
+remains. Each transfer decreases the product.
+
+\lead{Even multiplicities.} Henceforth through Section 6 let $m=2r$ and
+all $n_c$ be even. We get $N\ge q^r$, also for a nonempty restriction to
+a smaller palette with its own size in place of $q$. For a nonstandard
+set and $q\ge3$ we claim
+\begin{equation}
+ N\ge q^r(1+\delta),\qquad \delta=\frac{q-1}{2q(r-1)+1}.
+\end{equation}
+If two positions always agree, every matching touching them pairs them
+together, since a single switch could otherwise separate them. Their
+colour is freely variable. Deleting them preserves the assumptions and
+divides $N$ by $q$. Repeat until no such pair remains. A nonstandard
+set leaves at least four positions, and decreasing $r$ strengthens (1).
+
+If two positions always differ, put them first. Symmetry gives $d_2=q-1$
+in this order. The sum of $d_x-1$ excluding position two is at least
+$(r-1)(q-1)+1$. Thus the product is at least $2(q-1)q^{r-1}$, sufficient
+since $2(q-1)/q\ge3q/(2q+1)\ge1+\delta$.
+Otherwise every pair can agree or differ, so $d_1=d_2=q$. Choose $\pi$
+uniformly after fixing $H_w$. If the first two positions have edge
+multiplicity $j$, the second contributes slack $j$ above $1+a_x$.
+Thus $p_\pi(w)\le q^{-r}/(1+j)\le q^{-r}(1-j/q)$.
+Since $\E j=r(q-1)/\binom{2r}2=(q-1)/(2r-1)$, averaging and summing
+over words gives (1).
+
+\newpage
+\hd{3}{Counting orbits on restricted palettes}
+For $r=1$ parity and symmetry force the standard set. At $r=2$ there are
+only the constant state and three partitions into pairs. A constant word
+allows a switch on one pair. From a word with two colours, switching one
+edge of their matching produces either a constant or a different pair
+partition. Thus at least two states occur. Two states including the
+constant give the standard set. Any two nonconstant states are equivalent
+under terminal relabelling to the exceptional pair in Section 1.
+Two internal vertices joined by $q-2$ parallel edges with two terminals
+at each vertex realise precisely these states. This gadget and its two
+supported patterns appear in Cai, Guo and Williams \cite[Fig.~5 and
+proof of Theorem 4.8]{CGW}. It gives $2q(q-1)>q^2$ words.
+
+Suppose $r\ge3$. A state is a partition of the positions into colour
+classes. Each nonempty class has at least two elements. If $q>r$,
+restriction to a fixed set of $r$ colours therefore preserves every state
+as a single orbit, as well as the switch property. Standardness lifts by
+colour symmetry. Since $B_q(r)=B_r(r)$, we can assume $3\le q\le r$.
+
+Write $A_i$ for the number of states with exactly $i$ blocks,
+$h=\min\{i:A_i>0\}$, and $N_k$ for the number of words using only a
+fixed palette of $k$ colours. Thus $N_k=0$ for $k<h$, $N_h=h!A_h$, and
+$N_k\ge k^r$ for $k\ge h$ by Section 2 (trivially for $k=1$).
+
+\lead{Burnside's formula.} Write $T_j=j^r/j!$ and let $p_l$ be the
+probability that a uniform permutation of $l$ elements has no fixed point.
+Inclusion-exclusion gives $p_l=\sum_{i=0}^l(-1)^i/i!$. Thus $p_0=1$,
+$p_1=0$, and $1/3\le p_l\le1/2$ for $l\ge2$. A permutation fixing $j$
+colours fixes precisely the words using only those colours. There are
+$\binom qj(q-j)!p_{q-j}$ such permutations. Applying Burnside's lemma
+to $W$ and to the standard set gives
+\begin{equation}
+ s=\sum_{j=1}^q p_{q-j}\frac{N_j}{j!},\qquad
+ B_q(r)=\sum_{j=1}^q p_{q-j}T_j.
+\end{equation}
+
+For nonstandard $W$ with $h\le2$, only the $j=1$ term can incur a loss,
+at most $1/2$. By (1) the surplus at $j=q$ is at least
+\[
+ \delta T_q>\frac{q^r}{3r q!}\ge\frac{q^{q-1}}{3q!}\ge\frac12 .
+\]
+Indeed $3r(q-1)>2q(r-1)+1$, the ratio $q^r/r$ increases in $r$, and
+the last expression starts at $1/2$ for $q=3$ and grows by a factor
+$(1+1/q)^{q-1}$ at each step. Thus $s>B_q(r)$.
+
+\lead{The remaining loss.} Let $3\le h\le q\le r$. We must beat
+$D=\sum_{j<h}p_{q-j}T_j$, where sums start at one unless indicated.
+When $q=h+1$ the coefficient of $N_h$ vanishes. The next step measures
+the contribution of words using exactly $h$ colours within each larger
+palette as well.
+
+\newpage
+\hd{4}{A surplus from words using the fewest colours}
+Fix $h\le k\le q$ and use the prefix tree on a fixed $k$-colour palette.
+Consider a word using exactly $h$ colours. In the matching for two used
+colours there is an edge joining different colours. Otherwise switching all
+pairs of the first colour eliminates it, contradicting minimality of $h$.
+There are at least two such edges by even parity. Let $b_x$ count incident
+edges joining different colours and $D_x$ count distinct neighbours in
+$H_w$ for this palette. Edges joining different colours cannot repeat,
+and if $b_x<k-1$ there is also a same-colour neighbour. Hence
+\[
+ \sum_x b_x\ge 4\binom h2,\qquad D_x\ge 1+\frac{k-2}{k-1}b_x.
+\]
+
+Fix all matchings before sampling the order by independent uniform
+$[0,1]$ keys, one per terminal. For $g(i)=k^{i/(k-1)}/(1+i)$ we have
+$p_\pi(w)\le k^{-r}\prod_x g(a_x)$. Each key enters at most $k$ factors,
+those indexed by its own vertex and its distinct neighbours. Hence
+\begin{equation}
+ \E p_\pi(w)\le k^{-r}\prod_x\big(\E g(a_x)^k\big)^{1/k}.
+\end{equation}
+This is Finner's inequality \cite{Finner}. Directly, integrate one key at a
+time, applying H\"older with exponent $k$ to the factors using it, padding
+with ones. Replacing each by its conditional $k$-norm introduces no new
+keys. Iterating gives (3). Locality is required only for $g(a_x)$.
+
+We have $g(0)=g(k-1)=1$. For $0<i<k-1$ use $g(i)^k\le z_k$, and put
+$f_k=z_k+2(1-z_k)/k$.
+\[
+\begin{array}{c|ccccccc|c}
+ k&3&4&5&6&7&8&9& k\ge10\\\hline
+ z_k&2/3&1/2&5/12&7/20&1/3&3/10&1/4&3/k\\
+ f_k&8/9&3/4&13/20&17/30&11/21&19/40&5/12&(5k-6)/k^2
+\end{array}
+\]
+For $k\le9$ check $k^{ik}\le z_k^{k-1}(1+i)^{k(k-1)}$.
+For $k\ge10$, convexity of $\log g$ reduces the check to $i=1,k-2$.
+We have $g(1)^k\le 2k/2^k\le3/k$ since $k\le2^{k-1}$ and
+$2k^2\le3\cdot2^k$ by induction. Also
+$g(k-2)^k=(k/(k-1))^k k^{-k/(k-1)}\le e/k$ since
+$(k/(k-1))^{k-1}\le e\le k$.
+
+The key at $x$ is first or last among itself and its neighbours with
+probability $2/(D_x+1)$. Exactly then $a_x$ is an endpoint value.
+So $\E g(a_x)^k\le F(D_x)$ where $F(y)=z_k+2(1-z_k)/(y+1)$.
+The function $\log F(y)=\log(z_ky+2-z_k)-\log(y+1)$ is decreasing and
+convex by differentiation. Using the lower bound on $D_x$ and the chord
+from $1$ to $k-1$ gives $F(D_x)\le f_k^{b_x/(k-1)}$. Indeed, with
+$\theta=b_x/(k-1)$ we have $D_x\ge (1-\theta)+\theta(k-1)$ and $F(1)=1$.
+By (3),
+$\E p_\pi(w)\le k^{-r} f_k^{2h(h-1)/(k(k-1))}$.
+
+There are $A_h k!/(k-h)!$ such words. Using just $k^{-r}$ for every
+other word and summing the expected probabilities to one gives
+\begin{equation}
+ \boxed{\frac{N_k}{k!}\ge T_k+\frac{\gamma_{h,k}}{(k-h)!} A_h},
+ \qquad \gamma_{h,k}=1-f_k^{2h(h-1)/(k(k-1))}.
+\end{equation}
+
+\newpage
+\hd{5}{Deleting a smallest colour class}
+Put $f_1=f_2=1$ and $P(j,h)=j!\,j^{h-j}/h!$. We claim that
+\begin{equation}
+ A_h\ge\frac{T_j}{P(j,h)f_j^2}\qquad(1\le j\le h).
+\end{equation}
+Restrict to $h$ colours, so every word uses them all. The case $j=h$
+follows from (4) with $k=h$ since $N_h=h!A_h$. For $h=1,2$ the diagonal
+case follows from $N_h\ge h^r$. We induct on $h$ for the other cases.
+
+\lead{Possible positions.} Let $2u$ be the smallest block size over
+all words and colours in this restriction. By symmetry colour one
+achieves it. Let $\mathcal F$ be the family of possible sets of positions
+of colour one of size $2u$. Fix $S\in\mathcal F$ and one word witnessing
+it. In each matching for colour one and another colour $b$, no pair lies
+inside $S$, since a switch would shrink the block or eliminate the colour.
+
+Thus each $x\in S$ has a partner outside $S$ for each $b\ne1$. These
+partners are distinct over all $(x,b)$, by the matching property for
+fixed $b$ and by their colours for different $b$. Replacing $x$ by any
+of its partners gives another member of $\mathcal F$ by a single switch.
+
+Consider any ordered list of $i<2u$ distinct positions contained in some
+$S\in\mathcal F$. Fix such a completion. The next position can be any of
+the $2u-i$ unused members of $S$ or any of their $(2u-i)(h-1)$ partners,
+since replacing an unused member preserves the list. Counting ordered
+lists of length $2u$ now gives
+\[
+ (2u)!\,|\mathcal F|\ge\prod_{i=0}^{2u-1}h(2u-i)=h^{2u}(2u)!.
+\]
+
+\lead{Induction.} For each $S$ retain precisely the words with colour
+one on $S$ and nowhere else, and delete $S$. The residual set has length
+$2(r-u)$, uses all $h-1$ remaining colours, and inherits colour symmetry
+and the switch property on those colours. Write $T_j(r)=j^r/j!$ to make
+the length parameter explicit. For $j<h$ the induction hypothesis gives
+at least $(h-1)!\,T_j(r-u)/(P(j,h-1)f_j^2)$ residual words per $S$.
+The original words for distinct $S$ are disjoint. Dividing by $h!$ gives
+\[
+ A_h\ge h^{2u-1}\frac{T_j(r-u)}{P(j,h-1)f_j^2}
+ =\left(\frac{h^2}{j}\right)^{u-1}\frac{T_j(r)}{P(j,h)f_j^2},
+\]
+proving (5) because $u\ge1$.
+
+\lead{Combining palettes.} Put $d=q-h$. By (2) and (4), keeping only
+the first three available surplus terms,
+\begin{equation}
+ s-B_q(r)\ge A_h C_{h,d}-D,\qquad
+ C_{h,d}=\sum_{i=0}^{\min(2,d)}\frac{p_{d-i}}{i!}\gamma_{h,h+i}.
+\end{equation}
+For $d=0,1$ we have $C_{h,d}=\gamma_{h,h+d}$. For $d\ge2$ the weights
+sum to at least $5/6$. Indeed $p_d+p_{d-1}+p_{d-2}/2$ equals $1$ and
+$5/6$ at $d=2,3$ respectively, and for $d\ge4$ each probability is at least
+$1/3$.
+
+\newpage
+\hd{6}{Comparing the surplus with the loss}
+Here are lower bounds for the three gains in (6) and their weighted sum.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{ccccc}\hline
+$h$ & $\gamma_{h,h}$ & $\gamma_{h,h+1}$ & $\gamma_{h,h+2}$ & $C_{h,d}$ for $d\ge2$\\\hline
+3 & $1/5$ & $1/4$ & $1/5$ & $1/6$\\
+4 & $2/5$ & $2/5$ & $9/25$ & $3/10$\\
+5 & $1/2$ & $1/2$ & $9/20$ & $3/8$\\
+6 & $27/50$ & $27/50$ & $27/50$ & $9/20$\\
+$\ge7$ & $3/5$ & $3/5$ & $3/5$ & $1/2$\\\hline
+\end{tabular}
+\end{center}
+For $3\le h\le7$, check a proposed gain $a$ by
+$f_k^{2h(h-1)}\le(1-a)^{k(k-1)}$. For $h\ge8$ the envelope
+$f_k\le(5k-6)/k^2$ decreases and $2h(h-1)/(k(k-1))$ is nondecreasing
+for fixed $k-h=0,1,2$. Thus it suffices to check $h=8$ with the three
+bases $17/32,13/27,11/25$.
+
+\lead{Large $h$.} By (5), $D/A_h\le M_h/2$ where
+$M_h=\sum_{j<h}P(j,h)f_j^2$. Direct summation gives
+\[
+ M_5=341/360,\qquad M_6=1261/1440<9/10,\qquad M_7=39677/50400<1.
+\]
+This suffices for $h=6$. For $h\ge7$, use
+$P(j,h+1)=jP(j,h)/(h+1)$, bounding $j$ by $h-2$ up to that index:
+\[
+ (h+1)M_{h+1}\le(h-2)M_h+\frac{h-1}{h}f_{h-1}^2+h f_h^2.
+\]
+The last two terms sum to less than three. At $h=7$ use
+$(17/30)^2+7(11/21)^2<3$. For $h\ge8$ use $f_{h-1}\le3/5$ and
+$h f_h^2\le(5h-6)^2/h^3\le34^2/8^3$ by differentiation.
+Thus $M_h<1$ by induction, giving $D/A_h<1/2\le C_{h,d}$.
+
+\lead{Small $h$.} For $h=5$ and $d\le1$, $M_5/2<1/2$ suffices.
+Otherwise let $b=h-2$ for $d=0$ since $p_1=0$, and $b=h-1$ for $d>0$.
+By (5) we have $D/A_h\le L(r)=f_h^2\sum_{j=1}^b T_j/(2T_h)$.
+Each ratio decreases in $r$. For $r\ge r_0$ use the following table.
+\begin{center}
+\begin{tabular}{cccccc}\hline
+$h$ & $d$ & $r_0$ & $b$ & $L(r_0)$ & Lower bound for $C_{h,d}$\\\hline
+3&0&3&1&$64/729$&$1/5$\\
+3&$\ge1$&5&2&$1088/6561$&$1/6$\\
+4&0&4&2&$243/1024$&$2/5$\\
+4&1&5&3&$3105/8192$&$2/5$\\
+4&$\ge2$&6&3&$8343/32768$&$3/10$\\
+5&$\ge2$&7&4&$1127737/3125000$&$3/8$\\\hline
+\end{tabular}
+\end{center}
+Since $r\ge h+d$, only $(h,q,r)=(3,4,4)$ remains. Here
+$A_3\ge\lceil(81/6)(81/64)\rceil=18$, so
+$D=T_2/2+T_1/3=13/3<18/4\le C_{3,1}A_3$.
+This proves strictness in (6) and completes the even case.
+
+\newpage
+\hd{7}{Odd multiplicities and equality}
+Return to the original palette of size $q$. For odd $v$ write
+$n_c=2u_c+1$, so $\sum_c u_c=t$ and $m=q+2t$. The assignment vector
+$a$ of Section 2 is majorised by
+\[
+ b=(\underbrace{q-1,\ldots,q-1}_{t},\
+ q-1,q-2,\ldots,1,0,\ \underbrace{0,\ldots,0}_{t}).
+\]
+Indeed the totals agree. For the largest $k$ entries of $a$ use the
+individual bound $q-1$ if $k\le t$ and the total if $k\ge t+q$.
+For $k=t+j$ with $0\le j\le q$, take any set $S$ of $k$ terminals.
+Let $x_c$ count its terminals of colour $c$ minus $u_c$. Then
+$\sum_c x_c=j$. The matching for $c,d$ has $u_c+u_d+1$ edges.
+Each edge accounts for at most one position in $S$ unless both ends
+lie there, giving
+\[
+ e_{H_w}(S)\ge \sum_{c<d}(x_c+x_d-1)_+\ge\binom j2,
+ \qquad y_+=\max(y,0).
+\]
+To see the second inequality, transfer a unit between two integer entries
+differing by at least two, from larger to smaller. Their mutual term stays
+fixed and the sum of their terms with any third entry cannot increase by
+convexity. The sum of squares decreases until $j$ ones and $q-j$ zeros
+remain. Internal edges count only once in the assignment, so
+$\sum_{x\in S}a_x\le k(q-1)-\binom j2$, the first $k$ entries of $b$
+summed. Strict concavity of $\log(1+x)$ now yields
+\[
+ \prod_x d_x\ge\prod_x(1+a_x)\ge\prod_i(1+b_i)=q!\,q^t.
+\]
+Summing leaf probabilities gives $N\ge q!\,q^t$. Every colour occurs,
+so $s=N/q!\ge q^t$.
+
+\lead{Equality.} If $s=q^t$, every leaf in every order must attain the
+product bound. Thus $d_x=1+a_x$ and the multiset of assignments is that
+of $b$. Fix one word and its matchings. If $x,y$ have edge multiplicity
+$p>0$, put any third vertex $z$ first, then $x,y$ in either order.
+With $D'=q-1$ and multiplicities $l=m_{xz}, n=m_{yz}$, the two
+assignment multisets at steps two and three are
+\[
+ \{D'-l,D'-n-p\},\qquad \{D'-n,D'-l-p\}.
+\]
+All other assignments are unchanged. Comparing products gives
+$p(l-n)=0$. Thus adjacent vertices have equal multiplicities to every
+third vertex. Every component is a clique with constant edge multiplicity:
+a path of length two forces its ends adjacent, and the three multiplicities
+in every triangle agree.
+
+A component of multiplicity $p$ contributes $D',D'-p,\ldots,0$.
+The unique entry one forces a single simple $K_q$, using every intermediate
+entry. All other components are pairs. The ends of each pair have the
+same colour since distinct colours could share only one matching.
+Putting the pair first forces $d_2=1$, so by symmetry they agree in every
+word. The remaining $q$ positions use every colour once by parity.
+These conditions permit exactly $q!\,q^t$ words, proving standardness.
+For the even row (1) already forces standardness at word equality.
+\hfill$\square$
+
+\newpage
+\hd{8}{Scope, checks and references}
+\lead{What is classified.} The theorem describes boundary sets up to a
+fixed permutation of positions. It does not assert uniqueness of an
+internal graph. For example, adding a disjoint properly $q$-edge-colourable
+$q$-regular component leaves $W$ unchanged. Conversely, the lower bounds
+hold for abstract word sets satisfying the hypotheses of Section 2,
+without any assumption that every such set can be realised by a graph.
+
+\lead{Relation to the cubic problem.} At $q=3$ formula (2) gives
+$B_3(r)=(3^r+3)/6$, and for $m=2r+1$ the odd row gives $3^{r-1}$.
+Fiol and Vilaltella \cite{FV} computed the standard examples and proposed
+their optimality. The prefix argument extends the treatment in \cite{cubic}.
+For general degree, the parity argument also appears in
+\cite[Lemma 3]{AA} and in cut form in \cite[Lemma 4.4]{CGW}.
+In the terminology of \cite{CGW} a boundary word is counted here precisely
+when its extension count is positive. For the four-terminal gadget of
+Section 3, the two nonzero signature entries each have value $(q-2)!$.
+The example is included to specify the equality case.
+
+\lead{Reproducibility.} The accompanying Python and Lean files check
+the rational comparisons in Sections 4 and 6. They verify the finite
+bounds on $g$, the gain estimates through $h=7$ and the envelope at
+$h=8$, the initial mass comparisons, the induction constants, the
+six loss comparisons and the exceptional rounding step.
+Powers with rational exponents are compared by clearing denominators.
+The Python script prints the fractions. The Lean theorem
+$\mathrm{BoundaryAudit.constants}$ checks the encoded inequalities by
+kernel reduction. Neither program enumerates graphs. The reduction to
+these inequalities, the analytic estimates over unbounded ranges and
+the equality arguments are proved in the text and are outside the Lean
+formalisation.
+
+\lead{Disclosure.} OpenAI Codex assisted with the mathematical arguments,
+writing and verification code. This preprint has not undergone peer review.
+No claim of priority is made.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{FV} M. A. Fiol and J. Vilaltella.
+\href{https://doi.org/10.37236/3629}{Some results on the structure of multipoles in the study of snarks}.
+\emph{Electron. J. Combin.} 22(1) (2015), P1.45.
+\bibitem{cubic} 8rulerstar.
+\href{https://github.com/8rulerstar/fiol-vilaltella-multipoles/blob/0baee80c65a3408bba3e97568b3f5e51336836d0/paper/main.pdf}{Minimum boundary states of Tait-colourable cubic multipoles}.
+Preprint, 18 December 2026.
+\bibitem{CGW} J.-Y. Cai, H. Guo and T. Williams.
+\href{https://arxiv.org/pdf/1404.4020v1}{The complexity of counting edge colorings and a dichotomy for some higher domain Holant problems}.
+arXiv:1404.4020v1 (2014), pp.~12--14.
+\href{https://doi.org/10.1186/s40687-016-0067-8}{Journal version} (2016).
+\bibitem{Finner} H. Finner. A generalization of H\"older's inequality and some probability inequalities.
+\emph{Ann. Probab.} 20 (1992), 1893--1901.
+\bibitem{AA} I. Allie and J. Arenstein.
+\href{https://doi.org/10.7151/dmgt.2467}{Resistance in regular class two graphs}.
+\emph{Discuss. Math. Graph Theory} 44 (2024), Lemma 3, p.~731.
+\end{thebibliography}
+\end{document}
